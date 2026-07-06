@@ -1,6 +1,7 @@
 import pygame
 from constants import *
 from logger import log_state
+from player import Player
 
 def main():
     pygame.init()
@@ -11,12 +12,16 @@ def main():
 
     print(f"Screen width: {SCREEN_WIDTH}\nScreen height: {SCREEN_HEIGHT}")
 
+    player = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
+
     run = True
 
     while run:
         log_state()
 
         screen.fill("black")
+
+        player.draw(screen)
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
